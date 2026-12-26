@@ -1,0 +1,24 @@
+{
+  "id": "mymap3",
+  "roundLimit": 11,
+  "roundsPlayed": 0,
+  "score": 0,
+  "effects": {
+    "collisionDamage": 0,
+    "throwDamage": 1,
+    "trapDamage": 0,
+    "eatRecovery": 0
+  },
+  "players": {
+    "minoriko": {"position": [5, 5], "hp": 1, "maxHp": 1, "potatoes": 0, "capacity": 1},
+    "marisa": {"position": [1, 6], "hp": 1, "maxHp": 1, "potatoes": 0, "capacity": 1}
+  },
+  "grid": [
+    ["S", ".", "#", "#", "#", ".", "P"],
+    [".", ".", "#", "#", "#", ".", "."],
+    [".", ".", ".", ".", ".", ".", "."],
+    ["#", "#", "#", "#", "#", "#", "#"],
+    [".", ".", ".", ".", ".", ".", "."],
+    ["P", ".", ".", ".", ".", ".", "P"]
+  ]
+}

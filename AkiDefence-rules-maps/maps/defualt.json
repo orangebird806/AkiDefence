@@ -1,0 +1,23 @@
+{
+  "id": "defualt",
+  "roundLimit": 16,
+  "roundsPlayed": 0,
+  "score": 0,
+  "effects": {
+    "collisionDamage": 1,
+    "throwDamage": 2,
+    "trapDamage": 1,
+    "eatRecovery": 1
+  },
+  "players": {
+    "minoriko": {"position": [0, 0], "hp": 2, "maxHp": 2, "potatoes": 0, "capacity": 1},
+    "marisa": {"position": [4, 4], "hp": 4, "maxHp": 4, "potatoes": 0, "capacity": 1}
+  },
+  "grid": [
+    [".", ".", ".", ".", "."],
+    [".", ".", ".", ".", "."],
+    [".", ".", "P", ".", "."],
+    [".", ".", ".", "S", "."],
+    [".", ".", ".", ".", "."]
+  ]
+}

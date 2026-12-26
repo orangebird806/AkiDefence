@@ -1,0 +1,23 @@
+{
+  "id": "Crossroads",
+  "roundLimit": 4,
+  "roundsPlayed": 0,
+  "score": 0,
+  "effects": {
+    "collisionDamage": 1,
+    "throwDamage": 2,
+    "trapDamage": 1,
+    "eatRecovery": 1
+  },
+  "players": {
+    "minoriko": {"position": [0, 1], "hp": 1, "maxHp": 2, "potatoes": 1, "capacity": 1},
+    "marisa": {"position": [0, 2], "hp": 2, "maxHp": 4, "potatoes": 1, "capacity": 1},
+    "shizuha": {"position": [1, 1], "hp": 1, "maxHp": 2, "potatoes": 0, "capacity": 0},
+    "cirno": {"position": [1, 0], "hp": 2, "maxHp": 2, "potatoes": 1, "capacity": 1}
+  },
+  "grid": [
+    [".", ".", ".", "."],
+    [".", "P", ".", "."],
+    [".", ".", "S", "."]
+  ]
+}

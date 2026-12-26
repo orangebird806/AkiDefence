@@ -1,0 +1,836 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>秋姐妹红薯保卫战 · AkiDefence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#483121;background:#f7e6be;font:15px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;--ink:#493225;--line:#e6cfaa;--leaf:#276852;--paper:#fff9ea;--warm:#ae462a}button,select,.btn{color:inherit;cursor:pointer;font:inherit;font-weight:640;background:#fffaf0;border:1px solid #dbbc8b;border-radius:11px;min-height:39px;padding:7px 13px;transition:background .15s,transform .15s}button:hover:not(:disabled),.btn:hover,select:hover{background:#ffedbd}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.43;cursor:default}svg{vertical-align:middle}h1,h2,h3,p{margin:0}h1,h2,.display{font-family:"STSong","Songti SC","Noto Serif CJK SC",serif;font-weight:900}header{background:#fff9e9eb;border-bottom:1px solid #87511538;box-shadow:0 2px 9px #a4703615}.line,nav,.brand,.step,.hand,.tiny,.piece,.meter,.legend,.controls{display:flex;align-items:center;gap:9px}nav,.line,.step{justify-content:space-between}nav{max-width:1200px;padding:12px 36px;margin:auto}.brand{gap:6px}.brand svg{width:49px;height:49px}.brand small{display:block;color:#966645;font:750 10px/1.4 Georgia;letter-spacing:3px}.brand h1{font-size:24px;line-height:1.25;letter-spacing:1px}.scene{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}.wrap{max-width:1050px;padding:0 24px;margin:clamp(18px,4vh,54px) auto 16px;display:grid;grid-template-columns:minmax(0,1fr) 361px;gap:clamp(20px,3vw,45px);align-items:center}.field{min-width:0}.fieldtop{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff6dfed;padding:9px 15px 9px 10px;border:1px solid #cc945d95;border-radius:18px;box-shadow:0 4px 0 #83462f20;margin-bottom:13px}.fieldtop select{min-width:0;max-width:49%;font-size:16px;background:#fffaf0}.meter{gap:14px;white-space:nowrap;font-size:13px}.meter b{font:bold 23px Georgia}.meter span{display:inline-flex;gap:5px;align-items:center}.meter i{font:normal 14px Georgia;color:#926c4b}.meter span+span{border-left:1px solid var(--line);padding-left:12px}.meter svg{width:29px}.board{position:relative;display:grid;border:5px solid #80472d;border-radius:22px;box-shadow:inset 0 0 0 3px #efb874,0 6px #683924,0 13px 0 #68392430,0 19px 35px #51261538;background:repeating-linear-gradient(5deg,#b8703b 0 5px,#bf7942 6px 12px,#bc7239 13px 16px);padding:10px;margin:auto;isolation:isolate}.tile{position:relative;border:1px solid #b38a4b85;min-height:0;padding:0;border-radius:4px;background:#f7dfac;box-shadow:inset 0 -3px #9e642717,inset 0 2px #fff7cd9c;cursor:default}.tile.alt{background:#f2d29a}.tile .land,.tile .coin,.tile .grass{width:100%;height:100%;position:absolute;top:0;left:0;pointer-events:none}.tile .grass{opacity:.52}.tile .coin{filter:drop-shadow(0 3px 1px #5b2b1a55);z-index:2}.tile .land{filter:drop-shadow(0 2px 0 #663b2240)}.tile.legal{background:#c1cf91;cursor:pointer;box-shadow:inset 0 0 0 3px #518257}.tile.legal:hover,.tile.selected{background:#fdda77!important;box-shadow:inset 0 0 0 4px #cb6328}.tile.aim{background:#f7b291;box-shadow:inset 0 0 0 3px #bd5538}.tile.mine{background:#ffe79a;box-shadow:inset 0 0 0 3px #bd7c2a}.tag,.pin,.load{font:bold clamp(10px,1.1vw,14px) system-ui;position:absolute;right:1px;bottom:1px;color:#fff;background:#80442e;padding:1px 5px;border-radius:8px;z-index:3}.pin{background:#316b4d;border-radius:50%;width:32%;height:32%;top:34%;left:34%;display:grid;place-items:center;font-size:clamp(12px,1.6vw,21px);line-height:1;padding:0;color:white}.tile:has(.land) .pin,.tile:has(.coin) .pin{top:0;left:0}.tile.aim .pin{background:#b43c22}.selected .pin{background:#da6828}.load{background:#fff4c9;border:1px solid #9f6744;color:#6b361c;bottom:3%;right:3%;padding:0 3px}.load svg{width:1.5em}.legend{justify-content:center;flex-wrap:wrap;margin:19px auto 0;width:fit-content;gap:4px 13px;background:#fff6dfed;border-radius:15px;padding:6px 13px;font-size:13px;font-weight:650}.legend svg{width:29px;height:29px}.panel{background:var(--paper);border:1px solid #bb7f52;border-radius:24px;box-shadow:inset 0 0 0 4px #f8e9c9,0 5px #ab7047,0 12px 24px #5f2c2436;padding:21px}.panel h2{font-size:21px}.mode{width:100%;background:#faeccf;border-color:#ead1a7;padding:9px 10px}.side{font-size:13px;font-weight:bold;margin:13px 0 6px;color:#a54428}.side.blue{color:#236373}.side em{font-weight:500;font-style:normal;color:#87694b}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.player{display:flex;gap:6px;padding:8px 5px;align-items:center;position:relative;text-align:left;font-size:14px;line-height:1.45;min-width:0}.player svg{width:39px;flex-shrink:0}.player.selected,.act.sel{background:#ffebbb;border-color:#c57332;box-shadow:inset 0 0 0 1px #c57332}.player:disabled{opacity:1;cursor:default;background:#fbf1da;border-color:#ead7bb}.player.dead{filter:grayscale(1);opacity:.48}.player small{display:block;font-weight:600;font-size:12px;white-space:nowrap;color:#946243}.player small b{color:#bf4833}.player small svg{width:18px}.player i{position:absolute;top:3px;right:6px;color:#37694a;font-size:12px}.plan{margin:17px 0 12px;border-top:1px dashed #daba89;padding-top:14px}.plan h2{font-size:19px}.hint,.sub{color:#795f46;font-size:13px}.hint{margin:6px 0 10px}.todo{display:flex;flex-wrap:wrap;gap:6px}.act{font-size:14px;min-height:34px;padding:6px 10px;flex:auto}.act.fire{color:#a33f22}.primary,.primary:hover:not(:disabled){color:#fffbea;background:#286552;border:1px solid #174c40;box-shadow:0 3px #163e30;width:100%;font-size:16px;padding:10px;letter-spacing:1px}.primary:hover:not(:disabled){background:#397d63}.report{margin-top:16px;border-radius:13px;background:#f6e9ce;padding:11px 13px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}.report .line{font-weight:bold;font-size:14px;margin-bottom:3px}.link{background:none;border:none;min-height:auto;font-size:13px;padding:1px 3px;color:#965128}.controls{justify-content:center;gap:10px;margin-top:12px}.controls button{flex:1;font-size:13px;min-height:32px;padding:5px}.foot{font-size:12px;text-align:center;color:#674222;margin:19px auto;background:#fff4d9d9;border-radius:20px;width:fit-content;padding:4px 16px}dialog{background:var(--paper);color:var(--ink);border:2px solid #b78050;padding:23px;width:min(92vw,500px);border-radius:20px;max-height:86dvh;box-shadow:0 12px 60px #39170566}dialog::backdrop{background:#2a2118a8;backdrop-filter:blur(8px)}dialog h2{font-size:22px}dialog p{margin:12px 0}dialog h3{margin-top:14px;font-size:16px;color:#954323}dialog .primary{margin-top:15px}.row{border-bottom:1px dashed var(--line);padding:12px 0}.row button{float:right;font-size:13px;min-height:auto;padding:4px 9px}.fade{animation:pop .36s ease-out}@keyframes pop{0%{opacity:.5;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}@media(max-width:925px){.wrap{grid-template-columns:minmax(0,1fr) 320px;gap:16px;padding:0 14px}.panel{padding:16px}.player svg{width:31px}.meter{gap:7px}.meter span+span{padding-left:7px}.fieldtop{padding:7px;gap:5px}.fieldtop select{font-size:14px}.meter b{font-size:19px}.meter svg{width:23px}}
+@media(max-width:760px){nav{padding:10px 12px}.brand h1{font-size:18px}.brand small{font-size:8px;letter-spacing:2px}.brand svg{width:36px;height:36px}.hand{gap:5px}.hand button,.btn{font-size:13px;padding:5px 8px;min-height:33px}.wrap{display:block;max-width:575px;margin:12px auto;padding:0 11px}.fieldtop{margin-bottom:9px;border-radius:13px}.fieldtop select{max-width:45%;padding:6px;min-height:33px}.legend{font-size:12px;margin-top:13px;padding:3px 8px}.legend svg{width:23px;height:23px}.board{padding:6px;border-width:4px;border-radius:15px}.panel{margin-top:11px;padding:13px 15px;border-radius:18px}.squads{display:flex;gap:6px}.squad{flex:1;min-width:0}.side{margin-top:6px}.side em{display:none}.player{padding:4px;justify-content:center;gap:1px}.squads.four .player{display:block;text-align:center;font-size:13px}.squads.four .player>svg{display:none}.player small{font-size:11px}.player small svg{width:14px}.players{gap:4px}.plan{margin:10px 0;padding-top:10px}.mode{padding:4px 8px;min-height:32px;font-size:14px}.hint{margin:3px 0 7px}.load{font-size:9px}.tag{font-size:9px;padding:0 3px}.foot{margin-bottom:28px}.act{padding:6px 8px}.panel h2{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tile:disabled{opacity:1}.tile:not(:disabled){cursor:pointer}.tile.legal:hover{background:#fcdf89}.tile:focus-visible{outline:3px solid #175546;z-index:5}.tile:disabled:hover{cursor:default} .meter svg{height:29px}[hidden]{display:none!important}
+.wrap{align-items:start;margin-top:clamp(14px,3vh,40px)}
+.panel{min-width:0;padding:17px}
+.squads:not(.four){display:flex;gap:10px}
+.squads:not(.four) .squad{flex:1;min-width:0}
+.squads:not(.four) .side{font-size:12px;flex-wrap:wrap;gap:2px}
+.squads:not(.four) .side em{display:none}
+.tile{container-type:inline-size}
+.tile .coin{height:86%;top:13%}
+.hp{position:absolute;z-index:4;top:1%;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:2%;width:max-content;max-width:99%;padding:2% 4%;border-radius:20px;background:#fff7de;box-shadow:0 1px 2px #77431f80;color:#d94438;line-height:1;font-size:18cqw}
+.hp svg{flex-shrink:0;width:min(17cqw,calc(84cqw / var(--hp)));height:17cqw}
+.tile:has(.coin) .pin{top:28%}
+.tile:has(.load) .tag{bottom:27%}
+.tile .load{font-size:clamp(8px,15cqw,14px)}
+.switcher{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.switcher button{flex:1;font-size:14px;padding:6px 4px;min-height:36px}
+.switcher button.on:hover:not(:disabled),.tabs button.on:hover:not(:disabled),.switcher .on,.tabs .on{background:#286552;color:#fff9e9;border-color:#286552}
+#solverStatus{margin-top:10px;background:#e6eed9;color:#265944;border-radius:12px;padding:9px 11px;font-size:12px;font-variant-numeric:tabular-nums}
+#solverStatus strong{font:700 21px Georgia}
+#solverStatus progress{width:100%;height:8px;accent-color:#286552}
+#solverStatus .link{color:#265944;text-decoration:underline}
+#analysis{padding:16px}
+.wrap.expanded{max-width:1650px;grid-template-columns:minmax(0,1fr) 310px minmax(0,1.14fr);padding:0 20px;gap:18px}
+.expanded .fieldtop{flex-wrap:wrap;gap:6px;padding:7px 10px}
+.expanded .fieldtop select{max-width:100%;flex:1;font-size:14px}
+.expanded .meter{gap:7px}
+.expanded .meter b{font-size:18px}
+.expanded .meter span+span{padding-left:6px}
+.expanded .meter svg{width:22px}
+.expanded .player>svg{width:32px}
+.tabs{display:flex;gap:4px}
+.tabs button{font-size:12px;padding:4px 8px;min-height:30px}
+.scroll{overflow:auto;max-height:65vh;border:1px solid #dfc094;border-radius:12px;scrollbar-width:thin}
+table{width:100%;border-spacing:0;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:center;padding:0;border-right:1px solid #e8d7b8;border-bottom:1px solid #e8d7b8}
+th{position:sticky;left:0;background:#fff1d5;color:#994125;padding:6px;z-index:1}
+thead th{top:0;left:auto;color:#285f76;background:#eaf0e7}
+thead th:first-child{left:0;z-index:2;background:#f6e6c6;color:#654b36;font-weight:500}
+th small{display:block;font-size:11px;color:#826e57}
+th.used small{color:white;background:#30725a;border-radius:10px;padding:0 4px}
+td button{font:inherit;min-width:54px;width:100%;border:0;border-radius:0;background:transparent;min-height:48px;padding:3px}
+td button:disabled{opacity:1}
+td.pair{color:#18553b;background:#dbecd0;font-weight:700}
+tr:hover td,td.hover{background:#fce9bb}
+td button:hover:not(:disabled){background:#ffd779;box-shadow:inset 0 0 0 2px #c67934}
+#detail{min-height:2.9em;margin:10px 0 0;overflow-wrap:anywhere}
+#plan .hint{margin-bottom:8px}
+@media(max-width:1180px){
+ .wrap.expanded{max-width:980px;grid-template-columns:minmax(0,1fr) 330px}
+ #analysis{grid-column:1/-1;margin-top:4px}
+}
+@media(max-width:760px){
+ .wrap.expanded,.wrap{display:block;max-width:575px;padding:0 10px}
+ #analysis{margin-top:16px;padding:12px}
+ .switcher{margin-bottom:7px}.switcher button{min-height:31px;font-size:13px;padding:4px}
+ #solverStatus{margin-top:6px;padding:6px 10px}
+ .panel{padding:12px}
+ .brand h1{font-size:clamp(14px,4.5vw,18px)}
+ .brand small{letter-spacing:1px}
+ nav{gap:5px;flex-wrap:wrap}
+}
+
+.motion{position:absolute;pointer-events:none;z-index:8}
+.motion>div{position:absolute;display:grid;place-items:center}
+.board:has(.motion) .tile :is(.coin,.hp,.load,.pin){visibility:hidden}
+.actor{container-type:inline-size;border:1px solid transparent}
+.actor .coin{position:absolute;top:13%;left:0;width:100%;height:86%;filter:drop-shadow(0 3px 1px #5b2b1a55)}
+.actor .load{font-size:clamp(8px,15cqw,14px)}
+.flying,.burst{z-index:5}
+.flying svg{width:64%;filter:drop-shadow(0 2px 1px #58291380) drop-shadow(0 0 2px #fff2ab)}
+.burst svg{width:100%;filter:drop-shadow(0 1px 1px #9e4b22)}
+.floatText{z-index:6;white-space:nowrap;text-shadow:0 1px #fff}
+.floatText b{font-weight:900;background:#fff9e5f5;border-radius:20px;box-shadow:0 2px 4px #632a1c55;padding:0 .35em}
+#matchBanner{border-block:1px dashed #dcb77e;padding:7px 1px 5px;color:#784329}
+#matchBanner strong{font:bold 22px Georgia;color:#285c4e}
+#matchBanner .hint{margin:2px 0}
+.switcher button{font-size:13px;white-space:nowrap}
+#box label{display:flex;align-items:center;justify-content:space-between}
+#box select{max-width:78%}
+</style>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<g id="leaf"><path d="M49 86L46 65 12 70 20 56 2 37 25 41 21 21 39 33 50 2 61 34 80 18 75 42 99 37 80 56 87 70 55 65 54 92Z" fill="currentColor"/><path d="M52 83L50 33M50 60L29 46M51 60L73 46" stroke="#813821" stroke-width="3" opacity=".45"/></g>
+<g id="yam" stroke="#713b34" stroke-width="4"><path fill="#ab4650" d="M9 80C25 63 13 41 42 30S73 28 84 10Q86 22 80 28C95 47 71 80 43 80Q26 78 9 85Z"/><path d="M26 63Q27 40 49 39" fill="none" stroke="#e38871" stroke-width="7" stroke-linecap="round"/><ellipse cx="68" cy="41" rx="14" ry="17" fill="#ffce66" transform="rotate(33 68 41)"/><path d="M36 68l7 -2m6 -13l2 -4m7 17l6 -3"/></g>
+<g id="pile"><ellipse cx="50" cy="80" rx="40" ry="9" fill="#8a4f29" opacity=".35"/><path fill="#93522a" stroke="#6c3921" stroke-width="3" d="M9 38L24 26 78 26 91 38 85 77 16 77Z"/><use href="#yam" transform="translate(7 12) scale(.45)"/><use href="#yam" transform="translate(24 1) scale(.51)"/><use href="#yam" transform="translate(49 11) scale(.44)"/><path d="M10 43H90L84 81H16Z" fill="#ce8035" stroke="#763c1e" stroke-width="4"/><path d="M13 47H87M17 64H83" stroke="#ffbe60" stroke-width="5"/><path d="M22 44L26 80M78 44L74 80M15 59H85" stroke="#8b431f" stroke-width="4"/><rect x="36" y="47" width="28" height="26" rx="5" fill="#ffe4a1" stroke="#813c20" stroke-width="2"/><use href="#yam" transform="translate(35 45) scale(.32)"/></g>
+<g id="house" stroke="#5d3828" stroke-width="3" stroke-linejoin="round"><path fill="#9f6335" d="M18 40H83V82H18Z"/><path fill="#fff2b0" d="M23 46H77V76H23Z"/><path d="M65 32V10H77V34" fill="#b35d34"/><path fill="#387067" d="M7 49L24 30 50 11 75 31 94 49 80 53 50 30 21 53Z"/><path stroke="#81a78e" d="M17 43L50 17 82 43" fill="none"/><path fill="#b06538" d="M40 81V61Q50 48 60 61V81Z"/><path d="M13 82H87" stroke-width="6"/><circle cx="50" cy="43" r="6" fill="#faa742"/><path d="M28 59H34V68H28ZM66 59H72V68H66Z" fill="#ffb544"/></g>
+<g id="wall" stroke="#634e40" stroke-width="3" fill="#9e846a"><rect x="5" y="20" width="90" height="63" rx="9"/><rect x="5" y="13" width="90" height="26" rx="7" fill="#c1aa89"/><path d="M5 60H95M32 40V60M72 40V60M51 60V82M50 13V38"/><path d="M12 21H40M57 21H84M12 46H24M39 46H64" stroke="#ead2a4" stroke-linecap="round"/></g>
+<g id="tree" stroke="#643a20" stroke-width="3"><path d="M56 55L61 84 69 89H31L41 82 44 54Z" fill="#ae6230"/><path fill="currentColor" d="M23 69Q0 62 15 41Q6 29 30 21Q49 -2 68 19Q92 21 85 42Q102 66 72 69Q50 82 23 69"/><path d="M22 40Q21 31 35 30M39 23Q50 14 60 22" stroke="#ffe583" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+<g id="trap"><path d="M9 73L23 29 36 65 49 20 64 65 76 29 91 73Z" fill="currentColor" stroke="#713e2a" stroke-width="4"/></g>
+<g id="plate"><ellipse cx="50" cy="59" rx="41" ry="25" fill="#846040"/><ellipse cx="50" cy="49" rx="39" ry="24" fill="currentColor" stroke="#674a34" stroke-width="4"/><ellipse cx="50" cy="47" rx="25" ry="14" fill="none" stroke="#fff2bb" stroke-width="4"/></g>
+<g id="gate"><path fill="currentColor" stroke="#764322" stroke-width="4" d="M13 80V34L24 19 35 34V80ZM39 80V34L50 19 61 34V80ZM65 80V34L76 19 87 34V80Z"/><path d="M9 54H91" stroke="#88532d" stroke-width="9"/></g>
+<g id="star"><path d="M50 4L63 34 97 37 71 60 78 94 50 76 20 94 28 60 3 37 37 34Z" fill="#ffe796" stroke="#f9cb53" stroke-width="4"/></g>
+<g id="snow" stroke="#e0ffff" stroke-width="7" fill="none" stroke-linecap="round"><path id="flake" d="M50 5V95M36 14L50 27 64 14M36 86L50 73 64 86"/><use href="#flake" transform="rotate(60 50 50)"/><use href="#flake" transform="rotate(-60 50 50)"/></g>
+<g id="grain" fill="#ffe397" stroke="#ffecae" stroke-width="3"><path d="M22 93L72 12" stroke-width="6"/><ellipse cx="72" cy="15" rx="9" ry="16" transform="rotate(32 72 15)"/><path d="M56 42Q38 38 49 12Q63 28 56 42M43 62Q23 58 35 33Q48 44 43 62M30 80Q12 79 21 53Q35 64 30 80M59 46Q69 26 91 37Q82 54 59 46M45 66Q55 47 79 57Q65 73 45 66M32 85Q45 67 65 77Q53 91 32 85"/></g>
+</defs></svg>
+<div id="back"></div>
+<header><nav><div class="brand"><svg viewBox="0 0 100 100" color="#c94b2b"><use href="#leaf" transform="rotate(-17 50 50) scale(.92)"/><use href="#yam" transform="translate(37 37) scale(.67)"/></svg><div><h1>秋姐妹红薯保卫战</h1><small>AKI DEFENCE</small></div></div><div class="hand"><button id="rules">玩法</button><label for="file" class="btn">导入地图</label><input id="file" type=file accept=".akm,.json" hidden><button id="reset">重开</button></div></nav></header>
+<main class="wrap"><section class="field"><div class="fieldtop"><select id="map" aria-label="地图"></select><div class="meter" id="meter"></div></div>
+<div class="board" id="board"></div><div class="legend" id="legend"></div></section>
+<section class="panel"><div class="switcher"><button id="normal" class="on">普通对战</button><button id="connect">单局求解</button><button id="official">正式比赛</button></div><div id="matchBanner" aria-live="polite" hidden></div><select class="mode" id="mode" aria-label="对战模式"><option value="1">单人练习　·　我方搬运</option><option value="0">单人练习　·　我方防守</option><option value="2">本地对战　·　两队轮流密选</option><option value="3">自动演示　·　陪练互战</option></select>
+<div id="solverStatus" hidden></div><div id="seats"></div><div id="plan" class="plan"></div><button class="primary" id="commit"></button>
+<div class="report"><div class="line"><span id="tale"></span><button class="link" id="recap">回合记录 ›</button></div><div id="info" aria-live="polite"></div></div>
+<div class="controls"><button id="undo">↶　撤销回合</button><button id="export">保存棋谱 ↓</button></div></section>
+<section class="panel" id="analysis" hidden>
+ <div class="line"><h2>收益矩阵</h2><div class="tabs"><button id="defPay">防守收益</button><button class="on" id="runPay">搬运收益</button></div></div>
+ <p id="matrixHint" class="hint">行列百分比为均衡概率。每格按此招结算，之后双方最优时，搬运收益为最终送达期望，防守收益取相反数。</p>
+ <div class="scroll" id="grid"></div><p class="hint" id="detail"></p>
+</section></main>
+<div class="foot">AkiDefence　·　原作 orangebird806　·　离线版 2.0</div>
+<dialog id="box"></dialog>
+<script>
+'use strict';
+const dirs={U:[-1,0],D:[1,0],L:[0,-1],R:[0,1]},names=['穰子','魔理沙','静叶','琪露诺'];
+const dist=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]),at=(m,[x,y])=>x>=0&&x<m.rows&&y>=0&&y<m.cols?m.cells[x*m.cols+y]:[-1,0];
+const dest=([x,y],a)=>{let [i,j]=dirs[a[0]=='F'||a[0]=='P'||a[0]=='G'?a[1]:a]||[0,0],k=+a[2]||1;return [x+i*k,y+j*k]};
+const live=p=>p[2]>0,active=m=>new Set(m.players.filter(p=>live(p)&&at(m,p)[0]==6).map(p=>at(m,p)[1]));
+const init=m=>({...m,players:m.players.slice(0,m.count).map(p=>p.slice())}),over=m=>!live(m.players[1])||m.round>=m.limit||
+ (m.half===2&&(m.score>m.target||m.score+m.limit-m.round<m.target));
+function legal(m,i){
+ let ps=m.players,p=ps[i],a=['W'],colors=active(m);
+ if(!live(p))return a;
+ let stash=i==2&&at(m,p)[0]==1;
+ if((p[4]||stash)&&p[2]<p[3])a.push('E');
+ for(let d in dirs){
+  let q=dest(p,d),[t,l]=at(m,q);
+  if(t==1&&p[4]<p[5])a.push('G'+d);
+  if(t==2&&i==1&&p[4])a.push('P'+d);
+  if(t==0||t==4||t==6||t==1&&i==2||t==5&&(!colors.has(l)||ps.some(z=>live(z)&&!dist(z,q))))a.push(d);
+  if(p[4]||stash)for(let k=1;k<=(stash?1:2);k++){
+   let f='F'+d+k,r=dest(p,f);
+   if(![-1,2,3,7].includes(at(m,r)[0])&&ps.some((z,j)=>j!=i&&live(z)&&dist(z,r)<=1))a.push(f);
+  }
+ }
+ return a;
+}
+function step(old,A,events=null){
+ // Snapshot coordinates before eliminated players are cleared.
+ const effect=(type,i,amount=0,to=null,target=-1)=>events?.push({type,i,q:ps[i].slice(0,2),amount,to,target});
+ let m=init(old),ps=m.players,log=[];
+ A=ps.map((_,i)=>legal(old,i).includes(A[i])?A[i]:'W');
+ const stock=i=>i==2&&at(m,ps[i])[0]==1;
+ ps.forEach((p,i)=>{if(A[i]=='E'){if(!stock(i))p[4]--;const hp=p[2];p[2]=Math.min(p[3],hp+m.heal);effect('eat',i,p[2]-hp)}});
+ let end=ps.map((p,i)=>dirs[A[i]]?dest(p,A[i]):p.slice(0,2));
+ const bounce=g=>{
+  if(events){
+   const q=end[g[0]].map((x,k)=>(x+end[g[1]][k])/2);
+   events.push({type:'clash',group:g,q});
+   for(const i of g)effect('collision',i,-(g.length-1)*m.collision);
+  }
+  log.push(g.map(i=>names[i]).join('、')+' 相撞');for(let i of g){ps[i][2]-=(g.length-1)*m.collision;end[i]=ps[i].slice(0,2)}};
+ ps.forEach((p,i)=>{for(let j=0;j<i;j++)if(live(p)&&live(ps[j])&&!dist(p,end[j])&&!dist(ps[j],end[i]))bounce([j,i])});
+ for(;;){
+  let groups=new Map();
+  ps.forEach((p,i)=>{if(live(p)){let k=end[i].join();if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)}});
+  let hits=[...groups.values()].filter(g=>g.length>1);
+  if(!hits.length)break;
+  hits.forEach(bounce);
+ }
+ ps.forEach((p,i)=>{if(live(p))[p[0],p[1]]=end[i]});
+ const beforeTree=events&&ps.map(p=>p[2]);
+
+ ps.forEach((p,i)=>{if(live(p))for(let d in dirs){
+  let q=dest(p,d),[t,L]=at(m,q);
+  if(t!=7||!L)continue;
+  p[2]=Math.min(p[3],p[2]+Math.sign(L));
+ }});
+ if(events)ps.forEach((p,i)=>{if(p[2]!==beforeTree[i])effect('tree',i,p[2]-beforeTree[i])});
+ const alive=ps.map(live),caught=ps.map(()=>0);
+ ps.forEach((p,i)=>{
+  if(!alive[i]||A[i][0]!='F')return;
+  if(!stock(i))p[4]--;
+  let q=dest(p,A[i]),j=ps.findIndex((z,k)=>alive[k]&&!dist(z,q));
+  effect('throw',i,0,q,j);
+  if(j<0)log.push(names[i]+' 投空');
+  else if(i%2==j%2){caught[j]++;log.push(names[i]+' 传给'+names[j])}
+  else{let h=m.attack;ps[j][2]-=h;effect('damage',j,-h);log.push(names[i]+' 击中'+names[j]+' −'+h)}
+ });
+ let colors=active(m);
+ ps.forEach((p,i)=>{
+  p[4]=Math.min(p[5],p[4]+caught[i]);
+  let [t,l]=at(m,p);
+  if(live(p)&&t==4&&colors.has(l)){p[2]-=m.trap;effect('trap',i,-m.trap);log.push(names[i]+' 触发陷阱')}
+ });
+ ps.forEach((p,i)=>{
+  if(!live(p)){p[0]=p[1]=p[2]=0;return}
+  if(A[i][0]=='G'&&p[4]<p[5]){
+   if(i!=3&&ps[3]&&live(ps[3])&&dist(ps[3],dest(p,A[i]))==1){effect('frozen',i,0,dest(p,A[i]));log.push('仓库被冻结')}
+   else {p[4]++;effect('get',i,0,dest(p,A[i]));log.push(names[i]+' 取薯')}
+  }
+  if(A[i][0]=='P'){p[4]--;m.score++;effect('give',i,0,dest(p,A[i]));log.push('送达魔法店 +1')}
+ });
+ m.round++;return {m,log};
+}
+
+const maps={"delivery_test_4.akm":{"file":"delivery_test_4.akm","rows":5,"cols":5,"round":0,"limit":999,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":4,"count":4,"players":[[4,1,0,3,0,1],[1,0,3,3,0,1],[4,4,0,3,0,0],[1,2,3,3,0,1]],"cells":[[1,0],[0,0],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[2,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]},"mymap3.akm":{"file":"mymap3.akm","rows":6,"cols":7,"round":0,"limit":11,"score":0,"collision":0,"attack":1,"trap":0,"heal":0,"reserved":0,"mask":2,"count":2,"players":[[5,5,1,1,0,1],[1,6,1,1,0,1],[0,0,0,0,0,0],[0,0,0,0,0,0]],"cells":[[2,0],[0,0],[3,0],[3,0],[3,0],[0,0],[1,0],[0,0],[0,0],[3,0],[3,0],[3,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[3,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,0]]},"collision_test_3_4.akm":{"file":"collision_test_3_4.akm","rows":5,"cols":5,"round":0,"limit":30,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":0,"count":4,"players":[[4,1,6,6,0,0],[4,2,1,6,0,0],[1,1,6,6,0,0],[4,3,0,6,0,0]],"cells":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,0],[5,1],[3,0],[3,0],[3,0],[0,0],[6,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]},"shizuha_in_pile_test_4.akm":{"file":"shizuha_in_pile_test_4.akm","rows":5,"cols":5,"round":0,"limit":999,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":4,"count":4,"players":[[1,2,3,5,0,3],[2,1,3,5,0,3],[2,2,1,5,0,0],[2,3,3,5,3,3]],"cells":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0],[0,0],[2,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]},"mymap2.akm":{"file":"mymap2.akm","rows":5,"cols":5,"round":0,"limit":25,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":2,"count":2,"players":[[1,0,2,2,0,3],[4,4,6,6,0,3],[0,0,0,0,0,0],[0,0,0,0,0,0]],"cells":[[1,0],[7,1],[1,0],[7,1],[1,0],[0,-2],[0,-2],[0,0],[0,0],[0,0],[3,0],[0,0],[7,-1],[0,0],[3,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[2,0],[0,0],[0,0]]},"choice.m":{"file":"choice.m","rows":12,"cols":8,"round":0,"limit":200,"score":0,"collision":0,"attack":0,"trap":0,"heal":0,"reserved":null,"mask":null,"count":2,"players":[[7,7,1,1,0,1],[7,1,1,1,0,1],[0,0,0,0,0,0],[0,0,0,0,0,0]],"cells":[[3,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,0],[3,0],[3,0],[0,0],[3,0],[3,0],[3,0],[0,0],[3,0],[3,0],[3,0],[0,0],[3,0],[1,-1],[5,1],[0,0],[3,0],[6,1],[3,0],[0,0],[3,0],[3,0],[3,0],[0,0],[3,0],[0,0],[3,0],[0,0],[3,0],[3,0],[3,0],[0,0],[3,0],[0,0],[3,0],[5,8],[3,0],[3,0],[3,0],[0,0],[3,0],[0,0],[3,0],[6,8],[3,0],[3,0],[3,0],[6,4],[3,0],[0,0],[2,-1],[0,0],[0,0],[0,0],[0,0],[5,4],[3,0],[0,0],[3,0],[6,16],[3,0],[3,0],[3,0],[6,4],[3,0],[0,0],[3,0],[5,16],[3,0],[1,-1],[5,2],[0,0],[3,0],[6,2],[3,0],[0,0],[3,0],[3,0],[3,0],[0,0],[3,0],[3,0],[3,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,0],[3,0]]},"red_tree_test_4.akm":{"file":"red_tree_test_4.akm","rows":5,"cols":5,"round":0,"limit":999,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":4,"count":4,"players":[[4,1,0,3,0,0],[1,1,3,6,0,0],[1,3,3,6,0,0],[1,2,0,3,0,0]],"cells":[[1,0],[0,0],[0,0],[0,0],[1,0],[0,0],[0,0],[7,-1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[2,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]},"collision_test_2_4.akm":{"file":"collision_test_2_4.akm","rows":5,"cols":5,"round":0,"limit":30,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":4,"count":4,"players":[[1,2,6,6,0,0],[1,3,6,6,0,0],[2,1,6,6,0,0],[3,1,6,6,0,0]],"cells":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]},"bigmap.akm":{"file":"bigmap.akm","rows":10,"cols":10,"round":0,"limit":41,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":1,"count":2,"players":[[1,1,3,4,0,2],[8,8,4,4,0,3],[1,1,3,3,0,0],[1,1,3,3,0,1]],"cells":[[1,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,0],[0,0],[4,3],[3,0],[0,0],[0,0],[0,0],[0,0],[3,0],[4,2],[0,0],[0,0],[6,3],[0,0],[6,1],[5,2],[5,1],[6,2],[0,0],[6,2],[0,0],[3,0],[0,0],[3,0],[5,1],[0,0],[0,0],[5,2],[3,0],[0,0],[3,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,0],[0,0],[3,0],[0,0],[3,0],[0,0],[3,0],[0,0],[3,0],[0,0],[7,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[7,1],[0,0],[3,0],[0,0],[3,0],[0,0],[3,0],[0,0],[3,0],[0,0],[3,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,0],[3,0],[3,0],[3,0],[2,0],[2,0],[3,0],[3,0],[3,0],[3,0]]},"default_4.akm":{"file":"default_4.akm","rows":5,"cols":5,"round":0,"limit":25,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":4,"count":4,"players":[[0,0,2,2,0,1],[4,4,4,4,0,1],[0,4,2,2,0,0],[4,0,2,2,0,1]],"cells":[[0,0],[0,0],[7,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0],[0,0],[7,1],[2,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]},"collision_test_4.akm":{"file":"collision_test_4.akm","rows":5,"cols":5,"round":0,"limit":30,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":4,"count":4,"players":[[2,1,6,6,0,0],[1,2,6,6,0,0],[2,3,6,6,0,0],[3,2,6,6,0,0]],"cells":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]},"throw_test_4.akm":{"file":"throw_test_4.akm","rows":5,"cols":5,"round":0,"limit":999,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":4,"count":4,"players":[[4,1,0,3,0,0],[0,0,3,6,0,0],[2,1,10,10,0,0],[3,1,5,10,3,3]],"cells":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[7,-1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[7,1],[0,0],[7,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]},"mymap1.akm":{"file":"mymap1.akm","rows":5,"cols":5,"round":0,"limit":20,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":2,"count":2,"players":[[2,1,2,2,0,3],[2,3,4,4,0,3],[0,0,0,0,0,0],[0,0,0,0,0,0]],"cells":[[1,0],[4,2],[0,0],[0,0],[0,0],[4,2],[6,1],[0,0],[3,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,0],[0,0],[6,2],[4,1],[0,0],[0,0],[0,0],[4,1],[2,0]]},"defualt.akm":{"file":"defualt.akm","rows":5,"cols":5,"round":0,"limit":16,"score":0,"collision":1,"attack":2,"trap":1,"heal":1,"reserved":0,"mask":2,"count":2,"players":[[0,0,2,2,0,1],[4,4,4,4,0,1],[0,0,0,0,0,0],[0,0,0,0,0,0]],"cells":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0],[2,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]}};
+const $=id=>document.getElementById(id),icons=['grain','star','leaf','snow'],tones=['#bb492c','#36516f','#da7831','#208795'],teams=['秋姐妹','搬运队'];
+const svg=(inner,cls='')=>`<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${inner}</svg>`;
+const use=(id,tr='',c='')=>`<use href="#${id}" transform="${tr}" color="${c}"/>`;
+const coin=(i,c='')=>svg(`<circle cx="50" cy="53" r="38" fill="#6b3925"/><circle cx="50" cy="48" r="38" fill="${tones[i]}" stroke="#713d25" stroke-width="3"/><circle cx="50" cy="48" r="33" stroke="#ffe8ad" fill="none" stroke-width="3"/><path d="M21 45Q34 6 72 27Q37 23 21 45" fill="#fff" opacity=".28"/>`+use(icons[i],'translate(22 20) scale(.56)','#ffeaa0'),c);
+let seed=72;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+function scenery(){
+ let s=`<svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fae7b7"/><stop offset=".5" stop-color="#ffe6b3"/><stop offset="1" stop-color="#e1ac5c"/></linearGradient><filter id="grainy"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter></defs><path fill="url(#sky)" d="M0 0H1600V1000H0Z"/><circle cx="1260" cy="246" r="124" fill="#fff7cf"/>`;
+ for(let i=0;i<18;i++){let x=rand()*1600,y=135+rand()*330;s+=`<path fill="#fff6d5" opacity=".7" d="M${x} ${y}q85 -8 125 -10q30 -18 56 -3q137 2 165 13Z"/>`}
+ s+='<path fill="#eec488" d="M0 410Q160 430 365 285L700 460 1060 470Q1290 450 1440 314Q1500 290 1600 357V1000H0"/><path fill="#d9b27c" d="M0 364Q240 521 370 440L1280 550Q1460 410 1600 475V1000H0"/><path fill="#b0a276" d="M0 555Q340 478 790 630Q1130 400 1600 562V1000H0"/>';
+ for(let j=0;j<3;j++){
+  for(let x=-10;x<1690;x+=13+rand()*40){
+   let y=595+j*107+35*Math.sin(x/110+j)+rand()*46,k=rand()*38+35+j*10,f=['#a86a3c','#ba6032','#c78843','#886237','#848153','#ce8030','#dc9f45'][Math.floor(rand()*7)];
+   s+=`<path d="M${x} ${y}v${k*1.8}" stroke="#775233" stroke-width="9"/><circle cx="${x}" cy="${y}" r="${k}" fill="${f}"/><circle cx="${x-k*.4}" cy="${y-k*.45}" r="${k*.64}" fill="#ffc760" opacity=".33"/>`
+  }
+  s+=`<path fill="${['#cd954b','#be8038','#db9c4a'][j]}" d="M0 ${654+j*113}Q650 ${610+j*106} 1600 ${695+j*115}V1000H0Z"/>`;
+ }
+ for(let side=0;side<2;side++){
+  s+=`<g transform="${side?'translate(1600 0) scale(-1 1)':''}"><path d="M-25 407Q22 221 167 117L91 157 112 87 65 172 8 217Z" fill="#743e25"/>`;
+  for(let i=0;i<210;i++){
+   let x=rand()*405-55,y=rand()*(335-x*.69)-38,k=rand()*.55+.23;
+   s+=use('leaf',`translate(${x} ${y}) rotate(${rand()*300} 30 30) scale(${k})`,['#b34421','#d66125','#ef9d30','#a73718','#f5b330'][i%5])
+  }
+  s+='</g>';
+ }
+ for(let i=0;i<28;i++)s+=use('leaf',`translate(${rand()*1600} ${210+rand()*780}) rotate(${rand()*350}) scale(${rand()*.28+.12})`,i%2?'#d46b27':'#efaa30');
+ $('back').innerHTML=s+'<path d="M0 0H1600V1000H0Z" opacity=".09" filter="url(#grainy)"/></svg>';
+}
+const titles=['秋庭 · 四人','秋庭 · 二人','一线窄道','岔路对峙','双色机关','生死树','大地图','四面夹击','交错碰撞','活动墙','传球接力','树木测试','驻守仓库','投掷训练'];
+const keys=['default_4.akm','defualt.akm','mymap3.akm','choice.m','mymap1.akm','mymap2.akm','bigmap.akm','collision_test_4.akm','collision_test_2_4.akm','collision_test_3_4.akm','delivery_test_4.akm','red_tree_test_4.akm','shizuha_in_pile_test_4.akm','throw_test_4.akm'];
+const tileNames=['空地','仓库','魔法店','石墙','钉板','活动墙','踏板','树木'],items=['','pile','house','wall','trap','gate','plate','tree'];
+const arrows={U:'↑',D:'↓',L:'←',R:'→'},desc=a=>a=='W'?'等待':a=='E'?'进食':dirs[a]?'走 '+arrows[a]:({G:'取薯',P:'交付',F:'投'}[a[0]]+' '+arrows[a[1]]+(a[2]||''));
+let source,m,focus,side,acts,locked,historyList,peek=null,timer=null,pass=false;
+const mode=()=>+$('mode').value,team=t=>m.players.map((p,i)=>live(p)&&i%2==t?i:-1).filter(i=>i>=0);
+const stop=()=>{clearInterval(timer);timer=null};
+// Load the optional sibling script on demand. A Blob worker also works when
+// the HTML is opened directly from disk, without a local HTTP server.
+let connected=false,worker=null,solvedMap=null,solution=null,query=0,stats=null;
+let pendingTurn=null;
+let expanded=false,payoff=1,loadScript=null,started=0,elapsed=0;
+const fmt=v=>Number(v.toFixed(4)).toString();
+const pct=v=>v>0&&v<.0005?'&lt;0.05%':+(v*100).toFixed(1)+'%';
+// A match keeps the scoreboard separate from the map. Both halves start
+// with identical HP, cargo, score and remaining rounds, even on imported maps.
+let contest=null;
+const humanRole=position=>Number(contest.firstHuman===(position.half===1));
+const halfName=p=>p.half===1?'上半场':'下半场';
+function scores(p){
+ const pair=[p.half===1?p.score:p.target,p.half===1?'—':p.score];
+ return contest.firstHuman?pair:pair.reverse();
+}
+function matchBanner(){
+ const box=$('matchBanner');
+ box.hidden=!contest;$('mode').hidden=!!contest;
+ if(!contest)return;
+ const [you,ai]=scores(m);
+ const role=humanRole(m)?'搬运':'防守';
+ const gap=m.target-m.score;
+ let goal='尽量'+(humanRole(m)?'多送':'减少对方送达')+'，中场交换攻守';
+ if(m.half===2)goal=(humanRole(m)?'你':'AI')+(gap===0?'再送 1 枚就赢':'再送 '+gap+' 枚追平，'+(gap+1)+' 枚获胜');
+ if(over(m))goal=m.half===1?'中场休息 · 下半场重置棋盘，交换攻守':you===ai?'全场平局':you>ai?'你赢了！':'AI 获胜';
+ box.innerHTML='<div class="line"><b>'+halfName(m)+' · 你'+role+'</b><span>你 <strong>'+you+' ∶ '+ai+'</strong> AI</span></div>'+
+  '<div class="hint">'+(connected?'均衡 AI':'电脑陪练')+' · '+goal+'</div>';
+}
+function openMatch(){
+ stop();draw();
+ if(over(source)){pop('无法开赛','<p>请先选择有剩余回合且魔理沙存活的地图。</p>');return}
+ const two=source.count===2;
+ pop('正式比赛 · 对战 AI',
+  '<p><b>'+esc(titles[$('map').selectedIndex]||source.file)+'</b>　每半场 '+(source.limit-source.round)+' 回合</p>'+
+  '<p>你和 AI 各搬运一次。中场重置棋盘并交换攻守，送达更多的一方获胜，同分平局。</p>'+
+  '<label>出场顺序 <select id="order"><option value="random">随机先攻</option><option value="first">我先搬运</option><option value="last">我先防守</option></select></label>'+
+  '<p><label>对手 <select id="opponent">'+(two?'<option value="optimal">均衡 AI · 整场逆推</option>':'')+'<option value="practice">电脑陪练 · 快速开局</option></select></label></p>'+
+  '<p class="hint">'+(two?'均衡 AI 会根据比分调整策略。大地图整场求解约需 1 GB 内存，手机建议选电脑陪练。':'多人图使用电脑陪练。选择二人图可挑战均衡 AI。')+
+  (historyList.length?' 开赛将替换当前棋谱。':'')+'</p><button class="primary" id="startMatch">开始比赛</button>','取消');
+ $('startMatch').onclick=()=>{
+  const order=$('order').value,optimal=$('opponent').value==='optimal';
+  $('box').close();
+  if(!contest||connected!==optimal)dispose();
+  contest={order};setConnection(optimal);fresh();
+ };
+}
+function leaveMatch(on){
+ contest=null;dispose();setConnection(on);$('mode').value='1';fresh();
+}
+function swapSides(){
+ m={...init(source),half:2,target:m.score};
+ contest.secondStart=m;
+ begin();
+}
+function matchEnd(plan,commit){
+ const first=m.half===1;
+ plan.innerHTML='<h2>'+(first?'上半场结束':'全场结束')+'</h2><p class="hint">'+
+  (first?(humanRole(m)?'你':'AI')+'送达 '+m.score+' 枚。下半场你将'+(humanRole(m)?'防守':'搬运')+'。':
+  (m.score>m.target?'已超过上半场成绩。':m.score+m.limit-m.round<m.target?'剩余回合已无法追平。':live(m.players[1])?'回合耗尽。':'魔理沙已退场。'))+'</p>';
+ commit.textContent=first?'交换攻守 · 开始下半场':'再赛一场';
+}
+$('official').onclick=openMatch;
+
+function dispose(){
+ worker?.terminate();worker=null;solvedMap=null;solution=null;stats=null;query++;
+}
+function setConnection(on){
+ stop();connected=on;expanded=false;
+ if(!on)dispose();
+ const current=mode();
+ $('mode').innerHTML=(on?
+   [[1,'挑战 AI　·　我方搬运'],[0,'挑战 AI　·　我方防守'],[3,'自动观战　·　均衡 AI 对局'],[4,'推演　·　双方选招']]:
+   [[1,'单人练习　·　我方搬运'],[0,'单人练习　·　我方防守'],[2,'本地对战　·　两队轮流密选'],[3,'自动演示　·　陪练互战']]
+ ).map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('');
+ $('mode').value=current===4||current===2?1:current;
+ $('normal').classList.toggle('on',!contest&&!on);$('connect').classList.toggle('on',!contest&&on);
+ $('official').classList.toggle('on',!!contest);
+}
+$('normal').onclick=()=>{if(contest)return leaveMatch(false);if(connected){setConnection(false);$('mode').onchange()}};
+$('connect').onclick=()=>{
+ if(contest&&m.count===2)return leaveMatch(true);
+ if(connected)return;
+ if(m.count!==2){
+  pop('选择二人地图','<p>求解器支持二人局。切换地图会开始新对局。</p><div class="todo">'+keys.map((k,i)=>maps[k].count===2?'<button data-map="'+i+'">'+esc(titles[i]||maps[k].file)+'</button>':'').join('')+'</div>','取消');
+  $('box').querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{
+   $('box').close();$('map').selectedIndex=+b.dataset.map;contest=null;setConnection(true);fresh()
+  });
+ }else{setConnection(true);$('mode').onchange()}
+};
+function failSolver(message){
+ if(contest){
+  setConnection(false);begin();
+  pop('比赛求解未完成','<p>'+esc(message)+'</p><p>当前比赛改用电脑陪练。可点「正式比赛」重新选择对手。</p>');
+  return;
+ }
+ setConnection(false);begin();pop('求解未完成','<p>'+esc(message)+'</p><p>已返回普通对战，可以继续当前对局。</p>');
+}
+async function startSolver(){
+ solvedMap=source;started=performance.now();
+ try{
+  if(typeof AkiSolver==='undefined'){
+   loadScript??=new Promise((resolve,reject)=>{
+    const el=document.createElement('script');el.src='AkiSolver.js';
+    el.onload=resolve;el.onerror=()=>reject(Error('请将 AkiSolver.js 放在网页同目录下。'));
+    document.head.append(el);
+   });
+   await loadScript;
+  }
+  if(!connected||worker||solvedMap!==source)return;
+  const url=URL.createObjectURL(new Blob(['('+AkiSolver.toString()+')().worker()'],{type:'text/javascript'}));
+  try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+  const activeWorker=worker;
+  worker.onerror=e=>{if(worker===activeWorker)failSolver(e.message||'浏览器无法启动后台计算。')};
+  worker.onmessage=({data})=>{
+   if(worker!==activeWorker)return;
+   if(data.error)return failSolver(data.error);
+   if(data.stats){
+    stats=data.stats;elapsed=(performance.now()-started)/1000;showStats();
+   }else if(data.id===query){
+    solution=data.result;draw();
+   }
+  };
+  worker.postMessage({start:init(source),match:!!contest});
+  requestPosition();
+ }catch(e){loadScript=null;if(connected)failSolver(e.message)}
+}
+function requestPosition(){
+ if(!connected)return;
+ solution=null;query++;
+ if(over(m))return;
+ if(!worker){if(!solvedMap)startSolver();return}
+ worker.postMessage({position:{players:m.players,score:m.score,round:m.round,half:m.half,target:m.target},id:query});
+}
+function showStats(){
+ const panel=$('solverStatus');panel.hidden=!connected;
+ if(!connected)return;
+ if(over(m)){panel.hidden=!!contest;panel.textContent='对局结束 · 可倒带查看之前的策略';return}
+ const s=stats,done=s?.stage==='完成';
+ const summary=s?(s.stage==='建图'?s.states.toLocaleString()+' 个局面节点':s.nodes.toLocaleString()+' 个节点')+' · '+elapsed.toFixed(2)+' 秒':'正在载入求解器…';
+ if(contest&&!done){
+  panel.innerHTML='<b>整场逆推 · '+(s?.stage||'加载中')+'</b><progress></progress>'+summary;
+  return;
+ }
+ const value=contest?'你的预期积分 <strong>'+(solution?fmt((1+(humanRole(m)?1:-1)*solution.value)/2):'…')+'</strong> / 1':
+   '预计送达 <strong>'+(solution?fmt(solution.value):'…')+'</strong> 枚';
+ panel.innerHTML=done?
+  '<div class="line"><span>'+value+'</span><button class="link" id="toggleMatrix">'+(expanded?'收起':'展开')+'收益矩阵</button></div>'+summary:
+  '<b>'+(s?s.stage+' · '+s.layer+' / '+s.total+' 层':'二人均衡')+'</b><progress '+(s?'value="'+(s.layer+(s.stage==='逆推'?s.total:0))+'" max="'+(2*s.total)+'"':'')+'></progress>'+summary;
+}
+$('solverStatus').onclick=e=>{if(e.target.id==='toggleMatrix'){expanded=!expanded;showStats();showMatrix()}};
+function resetDetail(){
+ $('grid').querySelectorAll('td.hover').forEach(z=>z.classList.remove('hover'));
+ $('detail').textContent=mode()===4&&peek===null?'点击任意格，立即按这一对动作结算。':'指向格子查看双方收益。推演模式可点击选招。';
+}
+$('grid').onpointerleave=resetDetail;
+const singleHint=$('matrixHint').textContent;
+function showMatrix(){
+ $('matrixHint').textContent=contest?'百分比为均衡概率。每格为整场预期收益（胜 +1，平 0，负 −1），上方预期积分按胜 1、平 0.5、负 0 折算。':singleHint;
+ const open=connected&&expanded&&!over(m);
+ $('analysis').hidden=!open;document.querySelector('.wrap').classList.toggle('expanded',open);
+ if(!open)return;
+ const grid=$('grid');
+ $('defPay').classList.toggle('on',payoff===-1);$('runPay').classList.toggle('on',payoff===1);
+ resetDetail();
+ if(!solution){grid.innerHTML='正在计算…';return}
+ const {rows,cols,matrix,actions:[left,right]}=solution;
+ const label=(name,p)=>'<th class="'+(p>0?'used':'')+'" title="'+(p*100).toFixed(8)+'%">'+desc(name)+'<small>'+pct(p)+'</small></th>';
+ grid.innerHTML='<table><thead><tr><th>搬运 →<br>防守 ↓</th>'+right.map((v,j)=>label(v,cols[j])).join('')+'</tr></thead><tbody>'+
+ left.map((u,i)=>'<tr>'+label(u,rows[i])+right.map((v,j)=>{
+  const k=i*cols.length+j,val=matrix[k];
+  return '<td class="'+(rows[i]*cols[j]>0?'pair':'')+'"><button data-pair="'+k+'" aria-label="'+desc(u)+' 对 '+desc(v)+(contest?'，收益 ':'，送达 ')+fmt(payoff*val)+'" '+(mode()===4&&peek===null?'':'disabled')+'>'+fmt(payoff*val)+'</button></td>'
+ }).join('')+'</tr>').join('')+'</tbody></table>';
+}
+$('defPay').onclick=()=>{payoff=-1;showMatrix()};
+$('runPay').onclick=()=>{payoff=1;showMatrix()};
+function pair(k){
+ const [l,r]=solution.actions;return [l[Math.floor(k/r.length)],r[k%r.length]];
+}
+$('grid').onpointerover=$('grid').onfocusin=e=>{
+ const k=e.target.dataset.pair;if(k==null||!solution)return resetDetail();
+ const [u,v]=pair(k),x=solution.matrix[k];
+ resetDetail();
+ $('grid').querySelectorAll('td:nth-child('+(k%solution.cols.length+2)+')').forEach(z=>z.classList.add('hover'));
+ $('detail').textContent='穰子 '+desc(u)+' / 魔理沙 '+desc(v)+'　防守 '+fmt(-x)+' · 搬运 '+fmt(x);
+};
+$('grid').onclick=e=>{
+ const k=e.target.dataset.pair;
+ if(mode()===4&&solution&&k!=null&&peek===null)resolve(pair(k));
+};
+function sampleAction(i){
+ const p=i?solution.cols:solution.rows;
+ let x=Math.random();
+ for(let j=0;j<p.length;j++)if((x-=p[j])<0)return solution.actions[i][j];
+ return solution.actions[i][p.lastIndexOf(Math.max(...p))];
+}
+function autoplay(){
+ if(connected&&mode()===3&&!over(m)&&!timer){timer=setInterval(()=>resolve(),1100);draw()}
+}
+
+function fresh(){
+ stop();source=maps[keys[$('map').selectedIndex]];if(source!==solvedMap)dispose();
+ if(connected&&source.count!==2)setConnection(false);
+ m=init(source);
+ if(contest){
+  contest.firstHuman=contest.order==='random'?Math.random()<.5:contest.order==='first';
+  contest.secondStart=null;m.half=1;$('mode').value=humanRole(m);
+ }
+ historyList=[];peek=null;begin();autoplay();
+}
+function begin(turn=null){
+ if(contest)$('mode').value=humanRole(m);
+ pendingTurn=turn;
+ acts=m.players.map(()=>null);locked=[];pass=false;
+ side=mode()==2?(team(0).length?0:1):mode();focus=side<2?team(side)[0]:undefined;
+ if(over(m))stop();
+ requestPosition();
+ // Keep the previous frame until the cached matrix arrives, avoiding a flash
+ // of the loading panel between turns. Input is gated on solution.
+ if(!connected||over(m)||stats?.stage!=='完成')draw();
+}
+function pop(title,body,ok='知道了',cb=null,seal=false){
+ let box=$('box');if(box.open)box.close();
+ box.innerHTML='<h2>'+title+'</h2>'+body+'<button class="primary" id="ok">'+ok+'</button>';
+ box.oncancel=e=>{if(seal)e.preventDefault()};$('ok').onclick=()=>{box.close();if(cb)cb()};box.showModal();
+}
+const pickable=()=>(!connected||solution!==null)&&peek===null&&!over(m)&&!pass&&side<2,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hearts(p){
+ const n=p[2],cap=p[3];
+ const glyph=cap>7?'♥ × '+n:Array.from({length:cap},(_,i)=>`<svg viewBox="0 0 20 18"><path fill="${i<n?'#d43f39':'#e2c9a7'}" d="M10 17C7 14 0 10 0 5.5A5.4 5.4 0 0 1 10 2.7A5.4 5.4 0 0 1 20 5.5C20 10 13 14 10 17"/></svg>`).join('');
+ return `<span class="hp" style="--hp:${cap}" aria-hidden="true">${glyph}</span>`;
+}
+function marker(i,p){
+ return coin(i,'coin')+hearts(p)+(p[4]?`<span class="load">${svg(use('yam'))}${p[4]}</span>`:'');
+}
+
+// Play on a disposable layer. A new move, rewind or redraw replaces the
+// whole layer immediately, without delaying input or touching game state.
+function animateTurn(board,{before,actions,events}){
+ if(!board.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const layer=document.createElement('div');
+ layer.className='motion';layer.setAttribute('aria-hidden','true');
+ const first=board.firstElementChild,last=board.lastElementChild;
+ const rect=first.getBoundingClientRect(),end=last.getBoundingClientRect();
+ const w=(end.right-rect.left)/m.cols,h=(end.bottom-rect.top)/m.rows;
+ const size=Math.min(w,h);
+ layer.style.left=first.offsetLeft+'px';layer.style.top=first.offsetTop+'px';
+ function sprite(q,kind,html){
+  const z=document.createElement('div');
+  z.className=kind;z.innerHTML=html;
+  Object.assign(z.style,{left:q[1]*w+'px',top:q[0]*h+'px',width:w+'px',height:h+'px'});
+  layer.append(z);return z;
+ }
+ let finish=0;
+ function play(node,frames,delay,duration,easing='ease-out',fill='both'){
+  finish=Math.max(finish,delay+duration);
+  return node.animate(frames,{delay,duration,easing,fill});
+ }
+ const shift=(x,y)=>'translate('+x*w+'px,'+y*h+'px)';
+ const eat=actions.includes('E')?115:0;
+ const clash=events.some(e=>e.type==='clash');
+ const landed=eat+(clash?240:actions.some(a=>dirs[a])?180:0);
+ const launch=landed+25;
+ const hit=launch+(events.some(e=>e.type==='throw')?265:0);
+ const pickup=hit+25;
+ const actors=before.map((p,i)=>{
+  if(!live(p))return null;
+  const z=sprite(p,'actor',marker(i,p)),a=actions[i];
+  const strike=events.find(e=>e.type==='clash'&&e.group.includes(i));
+  if(dirs[a]){
+   const q=strike?strike.q:dest(p,a);
+   const x=q[1]-p[1],y=q[0]-p[0],lean=x*12;
+   if(strike){
+    const reach=Math.max(0,1-.32/Math.max(.5,Math.hypot(x,y)));
+    play(z,[{transform:'none'},{offset:.42,transform:shift(x*reach,y*reach)+' rotate('+lean+'deg) scale(.91)'},
+     {offset:.82,transform:shift(-x*.08,-y*.08)+' rotate('+(-lean)+'deg)'},{transform:'none'}],eat,255,'linear');
+   }else{
+    play(z,[{transform:'none'},{offset:.46,transform:shift(x*.56,y*.56-.12)+' rotate('+lean+'deg) scale(1.06)'},
+     {offset:.86,transform:shift(x,y)+' scale(1.06,.94)'},{transform:shift(x,y)}],eat,185,'linear');
+   }
+  }else if(a==='W'&&!strike){
+   play(z.querySelector('.coin'),[{scale:'1'},{scale:'.95 1.05'},{scale:'1'}],0,160);
+  }
+  return z;
+ });
+ function popAt(q,text,color,delay){
+  const label=sprite(q,'floatText','<b>'+text+'</b>');
+  label.style.color=color;label.style.fontSize=Math.max(12,Math.min(22,size*.25))+'px';
+  play(label,[{opacity:0,transform:'scale(.55)'},{offset:.22,opacity:1,transform:shift(0,-.24)+' scale(1.12)'},
+   {offset:.7,opacity:1,transform:shift(0,-.4)},{opacity:0,transform:shift(0,-.6)}],delay,340);
+ }
+ function burst(q,delay,color){
+  const flash=sprite(q,'burst',svg('<circle cx="50" cy="50" r="26" fill="none" stroke="'+color+'" stroke-width="5"/>'+
+   Array.from({length:8},(_,i)=>'<path d="M47 17L50 0L53 17Z" fill="'+color+'" transform="rotate('+i*45+' 50 50)"/>').join('')));
+  play(flash,[{opacity:0,transform:'scale(.28)'},{offset:.2,opacity:1,transform:'scale(.78)'},{opacity:0,transform:'scale(1.45) rotate(14deg)'}],delay,205);
+ }
+ function flight(from,to,delay,ms,loft){
+  const yam=sprite(from,'flying',svg(use('yam')));
+  const x=to[1]-from[1],y=to[0]-from[0];
+  // A sideways component separates opposing throws along the same line.
+  const frames=Array.from({length:17},(_,i)=>{
+   const t=i/16,bend=4*t*(1-t);
+   const dx=x*t-y*.13*bend,dy=y*t+(x*.10-loft)*bend;
+   return {transform:shift(dx,dy)+' rotate('+(t*380-25)+'deg) scale('+(.6+.55*bend)+')',opacity:i===0||i===16?0:1};
+  });
+  play(yam,frames,delay,ms,'linear');
+ }
+ function react(i,t,hurt){
+  const token=actors[i].querySelector('.coin');
+  if(hurt)play(token,[{translate:'0px'},{translate:'-9%',rotate:'-13deg',filter:'brightness(1.8)'},{translate:'8%',rotate:'10deg'},{translate:'-4%'},{translate:'0px',rotate:'0deg'}],t,175,'linear','none');
+  else play(token,[{scale:'1'},{scale:'1.17'},{scale:'1'}],t,180,'ease-out','none');
+ }
+ // Swap status icons at impact, not at the start of the turn.
+ const lostAt=[],labels=[],hpAt=[],loadAt=[];
+ for(const {type,i,q,to,amount,target} of events){
+  if(type==='clash'){burst(q,eat+96,'#ffdb54');continue}
+  if(type==='throw'){
+   const dx=to[1]-q[1],dy=to[0]-q[0];
+   play(actors[i].querySelector('.coin'),[{transform:'none'},{transform:shift(-.065*dx,-.065*dy)+' scale(.93)'},{transform:'none'}],launch-25,125,'ease-out','none');
+   loadAt[i]=launch;
+   flight(q,to,launch,265,.36);
+   if(target<0){burst(to,hit,'#fff2c3');popAt(to,'投空','#795437',hit)}
+   else if(i%2===target%2){loadAt[target]=hit;burst(to,hit,'#a6e6ff');popAt(to,'接住','#155b7b',hit);react(target,hit,false)}
+   continue;
+  }
+  if(type==='get'||type==='give'){
+   const give=type==='give';
+   loadAt[i]=give?pickup:pickup+140;
+   flight(give?q:to,give?to:q,pickup,160,.22);
+   burst(give?to:q,pickup+145,'#fff09b');
+   if(give)popAt(to,'送达 +1','#276852',pickup+130);
+   else react(i,pickup+120,false);
+   continue;
+  }
+  if(type==='frozen'){popAt(to,'冻结','#236a91',pickup);continue}
+  const t=({eat:0,collision:eat+100,tree:landed,damage:hit,trap:hit+40})[type];
+  if(type==='eat'){loadAt[i]=0;flight([q[0]+.3,q[1]+.28],q,0,115,.2)}
+  if(type==='damage'||type==='trap')burst(q,t,type==='trap'?'#f37253':'#ffdf71');
+  react(i,t,amount<0||type==='collision');
+  if(amount){
+   hpAt[i]=t;
+   const text=(amount>0?'+':'−')+Math.abs(amount);
+   const slot=labels[i]||0;labels[i]=slot+1;
+   popAt([q[0]+slot*.28,q[1]],text+(amount>0?' ♥':''),amount>0?'#16734c':'#ba301e',t);
+  }
+  if(!live(m.players[i]))lostAt[i]=t;
+ }
+ actors.forEach((actor,i)=>{
+  const p=m.players[i];
+  if(!actor||!live(p))return;
+  const swap=(selector,delay)=>{
+   const old=actor.querySelector(selector);
+   if(old)play(old,[{opacity:1},{opacity:0}],delay,50);
+   const fresh=document.createElement('div');
+   fresh.innerHTML=marker(i,p);
+   const icon=fresh.querySelector(selector);
+   if(icon){
+    actor.append(icon);
+    play(icon,[{opacity:0,scale:'.85'},{opacity:1,scale:'1'}],delay,80);
+   }
+  };
+  if(p[2]!==before[i][2])swap('.hp',hpAt[i]??0);
+  if(p[4]!==before[i][4])swap('.load',loadAt[i]??0);
+ });
+ lostAt.forEach((t,i)=>play(actors[i],[{opacity:1,scale:'1'},{opacity:0,scale:'.3',rotate:'35deg'}],t+70,200));
+ board.append(layer);
+ // This clock belongs to the layer, so an interrupted turn cannot remove a later one.
+ layer.animate([{opacity:1},{opacity:1}],{duration:finish}).onfinish=()=>layer.remove();
+}
+
+function draw(){
+ matchBanner();showStats();showMatrix();
+ let watching=peek!==null,playing=pickable(),p=playing?m.players[focus]:null,a=p?legal(m,focus):[],board=$('board'),colors=active(m);
+ let curr=over(m)||watching?m.round:m.round+1;
+ $('meter').innerHTML=`<span>回合 <b>${curr}</b><i>/ ${m.limit}</i></span><span>${svg(use('yam'))}送达 <b>${m.score}</b></span>`;
+ board.style.gridTemplateColumns='repeat('+m.cols+',1fr)';board.style.gridTemplateRows='repeat('+m.rows+',1fr)';board.style.aspectRatio=m.cols+'/'+m.rows;
+ board.style.width='min(100%, '+Math.round(548*m.cols/m.rows)+'px, '+Math.round(65*m.cols/m.rows)+'vh)';
+
+ board.innerHTML=m.cells.map(([t,l],k)=>{
+  let x=Math.floor(k/m.cols),y=k%m.cols,q=[x,y],j=m.players.findIndex(z=>live(z)&&!dist(z,q)),av=a.filter(u=>u!='E'&&u!='W'&&!dist(q,dest(p,u)));
+  let activeCell=av.includes(acts[focus]),mine=j>=0&&playing&&j==focus,ally=playing&&j>=0&&j%2==side;
+  let col=t==7?(l<0?'#716484':'#7b9e45'):['#528399','#b44f33','#437998','#885492','#288671','#cf7c1e'][Math.abs(l)%6];
+  let bit=t>=4&&t<=6,flag=bit?colors.has(l):false,label=tileNames[t]+(bit?' '+l+(flag?' 已启动':' 未启动'):t==7?' '+l:'')+(j<0?'':' · '+names[j]);
+  let deco=k%5==1||k%7==2?svg(`<g transform="translate(${k%3?11:68} ${k%2?19:76})"><path d="M0 0l-4 -8 7 6 3 -11 2 11 7 -6 -4 9Z" fill="#b59045"/><circle cx="20" cy="3" r="2" fill="#c78947"/></g>`,'grass'):'';
+  let tag=bit||t==7?`<span class="tag" style="background:${col}">${bit?(flag?'●':'○')+l:(l>0?'+':'')+l}</span>`:'';
+  let chunk=t?svg(use(items[t],j<0?'':'translate(0 55) scale(.44)',col),'land')+tag:deco;
+  if(j>=0)chunk+=marker(j,m.players[j]);
+  if(av.length)chunk+=`<span class="pin">${activeCell?'✓':av.length>1?'…':({F:'投',G:'取',P:'交'}[av[0][0]]||arrows[av[0]])}</span>`;
+  let tip=label+(j<0?'':' · 体力 '+m.players[j][2]+'/'+m.players[j][3])+(av.length?' · '+av.map(desc).join(' / '):'');
+  return `<button class="tile ${(x+y)%2?'alt':''} ${av.length?'legal':''} ${av[0]?.[0]=='F'?'aim':''} ${activeCell?'selected':''} ${mine?'mine':''}" data-k="${k}" data-j="${j}" data-av="${av.join(',')}" title="${tip}" aria-label="${x},${y} ${tip}" ${av.length||ally?'':'disabled'}>${chunk}</button>`
+ }).join('');
+ if(pendingTurn){animateTurn(board,pendingTurn);pendingTurn=null}
+ $('legend').innerHTML=[...new Set(m.cells.map(c=>c[0]))].sort().filter(Boolean).map(t=>'<span>'+svg(use(items[t],'',t==7?'#7e984b':'#b56638'))+tileNames[t]+'</span>').join('')||'空地 · 碰撞测试';
+ $('seats').innerHTML='<div class="squads '+(m.count>=3?'four':'')+'">'+teams.map((s,t)=>`<div class="squad"><div class="side line ${t?'blue':''}">${s} · ${t?'搬运':'防守'}<em>${!playing?'':t==side?'正在选招':mode()==2?'密选':connected?'均衡 AI':'电脑陪练'}</em></div><div class="players" style="grid-template-columns:repeat(${Math.ceil((m.count-t)/2)},1fr)">`+m.players.map((z,j)=>j%2==t?`<button data-i="${j}" class="player ${!live(z)?'dead':''} ${p&&j==focus?'selected':''}" ${!live(z)||!playing||side!=t?'disabled':''}>${coin(j)}<span>${names[j]}<small>${live(z)?'<b>♥ '+z[2]+'/'+z[3]+'</b> '+svg(use('yam'))+z[4]+'/'+z[5]:'已退场'}</small></span><i>${playing&&side==t&&acts[j]?'✓':''}</i></button>`:'').join('')+'</div></div>').join('')+'</div>';
+ let plan=$('plan'),commit=$('commit');commit.disabled=false;commit.hidden=false;
+ if(watching){plan.innerHTML='<h2>回看 · 第 '+m.round+' 回合结束</h2>';commit.textContent='回到对局'}
+ else if(contest&&over(m)){matchEnd(plan,commit)}
+ else if(over(m)){plan.innerHTML='<h2>'+(live(m.players[1])?'时间到':'魔理沙已退场')+' · 送达 '+m.score+' 枚</h2><p class="hint">最终计分以魔法店收到的红薯数为准。</p>';commit.textContent='再来一局'}
+ else if(connected&&!solution){
+  plan.innerHTML='<h2>计算双方策略</h2><p class="hint">后台求解中，选择普通对战可停止计算并退出当前求解。</p>';commit.hidden=true
+ }
+ else if(connected&&mode()===4){
+  plan.innerHTML='<h2>推演</h2><p class="hint">按双方均衡概率独立抽取动作，或点矩阵指定动作。倒带后可尝试其他分支。</p>';
+  commit.textContent='采样一组动作并结算'
+ }
+ else if(!p){plan.innerHTML='<h2>观战</h2><p class="hint">'+(connected?'双方按均衡策略独立出招。':'场上由电脑陪练操作，使用简单启发式策略。')+'</p><button class="act" id="one">单步结算</button>';commit.textContent=timer?'暂停演示':'连续播放'}
+ else{
+  let who=team(side),next=who.find(j=>!acts[j]);
+  plan.innerHTML='<div class="line"><h2>'+names[focus]+'的行动</h2><span class="sub">'+who.filter(j=>acts[j]).length+' / '+who.length+' 已选</span></div><p class="hint">'+(next==null?who.map(j=>names[j]+' '+desc(acts[j])).join('　'): (who.length===1?'点亮格或指令即结算，方向键移动。':'选齐自动结算，可点队员改招。'))+'</p><div class="todo">'+a.map(u=>`<button class="act ${acts[focus]==u?'sel':''} ${u[0]=='F'?'fire':''}" data-a="${u}">${desc(u)}</button>`).join('')+'</div>';
+  commit.hidden=true;
+ }
+ let prev=historyList[(watching?peek:historyList.length)-1];
+ if(contest&&prev?.m.half!==m.half)prev=null;
+ $('tale').textContent=prev?'第 '+prev.m.round+' 回合结算':'本局目标';
+ $('info').innerHTML=prev?lineText(prev):((m.cells.some(c=>c[0]==2)?'魔理沙从仓库邻格取薯，到魔法店旁交付。秋姐妹要尽量减少送达数。':'这是一张机制测试图，可观察相撞和退回。')+'<br><span class="sub">碰撞 −'+m.collision+'　投掷 −'+m.attack+'　钉板 −'+m.trap+'　进食 +'+m.heal+'</span>');
+ $('undo').textContent=connected?'↶　倒带一回合':'↶　撤销回合';$('undo').disabled=watching||!historyList.length||locked.length>0;$('export').disabled=$('recap').disabled=!historyList.length;
+}
+function lineText(h){return h.actions.map((a,i)=>names[i]+desc(a)).join(' · ')+'<br><b>'+(h.log.join('，')||'各自行动')+'</b>'}
+function choose(a){
+ if(!pickable()||focus==null||!legal(m,focus).includes(a))return;
+ acts[focus]=a;
+ const next=team(side).find(i=>!acts[i]);
+ if(next==null){submitTurn();return}
+ focus=next;draw();
+}
+$('board').onclick=e=>{
+ let cell=e.target.closest('button');if(!cell||!pickable())return;
+ let j=+cell.dataset.j,av=cell.dataset.av;
+ if(!av&&j>=0&&j%2==side){focus=j;draw()}
+ else if(av&&av.includes(',')){pop('选择行动','<p class="todo">'+av.split(',').map(u=>'<button data-a="'+u+'">'+desc(u)+'</button>').join('')+'</p>','取消');$('box').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{$('box').close();choose(b.dataset.a)})}
+ else if(av)choose(av)
+};
+$('seats').onclick=e=>{let b=e.target.closest('[data-i]');if(b&&pickable()&&!b.disabled){focus=+b.dataset.i;draw()}};
+$('plan').onclick=e=>{if(e.target.dataset.a)choose(e.target.dataset.a);if(e.target.id=='one'){stop();resolve()}};
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('box').open||!pickable()||e.target.matches('select,input,textarea'))return;
+ const a=({ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R',w:'W',e:'E'})[e.key];
+ if(a){e.preventDefault();choose(a)}
+});
+$('mode').addEventListener('change',()=> $('mode').blur());
+$('map').addEventListener('change',()=> $('map').blur());
+// Practice opponents read only the public position. No locked action is an input.
+function bot(m,i){
+ let p=m.players[i],moves=legal(m,i),targets=m.players.filter((z,j)=>live(z)&&j%2!=i%2),runner=m.players[1];
+ let tile=n=>m.cells.flatMap(([t],k)=>t==n?[[Math.floor(k/m.cols),k%m.cols]]:[]);
+ let goals=i==1?tile(p[4]?2:1):i==2?tile(1):i==3?(p[4]?[runner]:tile(1)):p[4]||runner[4]?[runner]:tile(1);
+ if(!goals.length)goals=targets;
+ let colors=active(m);
+ function path(q){
+  let seen=new Set(),queue=[[q,0]];
+  for(let [r,h] of queue){
+   if(goals.some(g=>dist(g,r)<=(i==2&&at(m,g)[0]==1?0:1)))return h;
+   for(let d in dirs){
+    let z=dest(r,d),[t,l]=at(m,z);
+    if(seen.has(z.join())||[-1,2,3,7].includes(t)||t==1&&i!=2||t==5&&colors.has(l))continue;
+    seen.add(z.join());queue.push([z,h+1])
+   }
+  }return 50
+ }
+ let best=-Infinity,pick='W';
+ for(let a of moves){
+  let q=dirs[a]?dest(p,a):p,[t,l]=at(m,q),v=(Math.random()-.5)*1.7;
+  if(a[0]=='P')v+=100;
+  else if(a[0]=='G')v+=i==1?12:6;
+  else if(a=='E')v+=p[2]==1&&m.heal&&i!=1?7:-8;
+  else if(a[0]=='F'){
+   let z=dest(p,a);
+   v+=i==3&&!runner[4]&&!dist(runner,z)?10:targets.some(x=>!dist(x,z))?(i==1?1:8):i==1?-10:-1.8;
+  }else {
+   v-=Math.min(12,path(q));if(t==4&&colors.has(l))v-=4;
+   if(i==2&&t==1)v+=2;
+   if(m.players.some((x,j)=>live(x)&&j!=i&&!dist(x,q)))v-=i%2?3:.8;
+   if(a=='W')v-=.46
+  }
+  if(v>best){best=v;pick=a}
+ }return pick;
+}
+function resolve(pairActions){
+ if(peek!=null||over(m)||pass||connected&&!solution)return;
+ let actions=pairActions||m.players.map((z,i)=>!live(z)?'W':locked[i]||acts[i]||(connected?sampleAction(i):bot(m,i))),events=[],result=step(m,actions,events);
+ historyList.push({...result,actions,equilibrium:connected?solution:undefined});
+ const before=m.players;m=result.m;begin({before,actions,events});
+}
+$('commit').onclick=()=>submitTurn();
+function submitTurn(){
+ if(connected&&!solution&&!over(m)&&peek===null)return;
+ if(peek!=null){peek=null;m=resume;begin();return}
+ if(over(m)){if(contest&&m.half===1)swapSides();else fresh();return}
+ if(mode()===4){resolve();return}
+ if(side>=2||!team(side).length){
+  if(timer){stop();draw()}else{timer=setInterval(()=>resolve(),920);resolve()}return
+ }
+ if(team(side).some(i=>!acts[i]))return;
+ if(mode()==2&&side==0){
+  locked=acts.slice();acts=acts.map(()=>null);side=1;focus=1;pass=true;draw();
+  pop('请交给搬运队','<p>秋姐妹已锁定本回合行动。请把屏幕交给对方，准备好后再开始密选。</p>','开始选招',()=>{pass=false;draw()},true)
+ }else resolve()
+};
+let resume;
+$('recap').onclick=()=>{
+ stop();draw();
+ pop('回合记录',historyList.map((h,k)=>`<div class="row"><button data-h="${k+1}" ${locked.length?'disabled':''}>回看棋盘</button><b>${contest?halfName(h.m)+' · ':''}第 ${h.m.round} 回合　送达 ${h.m.score}</b><p>${lineText(h)}</p></div>`).reverse().join(''));
+ $('box').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{$('box').close();if(peek===null)resume=m;peek=+b.dataset.h;m=historyList[peek-1].m;requestPosition();draw()})
+};
+$('undo').onclick=()=>{if(!historyList.length||locked.length||peek!=null)return;stop();
+ const last=historyList.pop().m;
+ m=historyList.at(-1)?.m;
+ if(contest&&last.half===2&&m?.half!==2)m=contest.secondStart;
+ if(!m)m=contest?{...init(source),half:1}:init(source);
+ begin()};
+$('export').onclick=()=>{
+ let f=new Blob([JSON.stringify({format:contest?'AkiDefence/match-1.0':'AkiDefence/1.0',initial:source,
+  match:contest?{firstRunner:contest.firstHuman?'human':'AI',opponent:connected?'equilibrium':'practice',
+    scores:scores(peek===null?m:resume),scoreOrder:['human','AI']}:undefined,
+  turns:historyList.map(h=>({half:h.m.half,actions:h.actions,round:h.m.round,score:h.m.score,players:h.m.players,events:h.log,equilibrium:h.equilibrium}))},null,2)],{type:'application/json'});
+ let link=document.createElement('a');link.download='AkiDefence-'+historyList.length+'.json';link.href=URL.createObjectURL(f);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+$('rules').onclick=()=>{
+ stop();draw();
+ pop('玩法与地形',`<p><b>${esc(source.file)}</b>　${m.rows} × ${m.cols} · ${m.count} 人 · ${m.limit} 回合</p>
+ <h3>正式比赛</h3><p>双方各搬运一次，半场结束后重置棋盘，交换攻守。送达多者胜，同分平局。下半场超过目标或每回合都交付也不能追平时提前结束。均衡 AI 从开局就以全场胜负选招，胜 1 分、平 0.5 分、负 0 分。</p>
+ <h3>同时选招，送达计分</h3><p>每名角色每回合选一招。多人局中同队角色由同一方控制。搬运队想多送，秋姐妹想少送。魔理沙倒下或时间耗尽时结算，已经送达的分数保留。</p>
+ <p>点亮格或指令按钮，队员选齐后自动结算。也可以用方向键移动、W 等待、E 进食。选齐前可点队员改招。本地对战请轮流看屏幕。普通练习使用简单寻路和随机决策。</p>
+ <h3>二人求解器</h3><p>接入同目录的 AkiSolver.js 后，从地图起点按剩余回合逆推零和均衡。建图统计不同棋盘局面，逆推节点按局面和剩余回合计数。多组均衡时仅展示其中一组，数值有浮点和显示舍入误差。挑战 AI 可任选一方，观战会自动播放，推演时可点收益格或随机采样。求解对局的棋谱附带出招前的均衡策略和收益矩阵。</p>
+ <h3>行动</h3><p>上下左右走一格，或原地等待。贴着木箱可以取薯，魔理沙贴着绿顶魔法店可以交付。受伤时可吃一枚恢复 ${m.heal} HP。投掷可跨墙，落在直线一或两格，命中敌人扣 ${m.attack} HP，砸到队友就传给她。只显示可能命中的投点。</p>
+ <h3>一回合的顺序</h3><p>进食 → 移动碰撞 → 树木 → 同时投掷 → 钉板 → 取薯与交付。交换位置或争同格都要退回，每撞一人扣 ${m.collision} HP，退回也可能撞人。前一阶段阵亡就不能再行动。接球先于交付，满篮溢出。</p>
+ <h3>特殊能力与地形</h3><p>静叶可驻仓，免费吃或投一格。琪露诺相邻的仓库只有她能取薯，阵亡后立即解冻。生命树给所有相邻角色回复 1 HP，死亡树扣 1 HP，普通树无效果。按上、下、左、右依次处理，每棵树结算后限制血量上限，全部处理完才判断阵亡。</p>
+ <p>同编号踏板激活钉板和活动墙。实心圆表示当前激活。移动看回合初，已占用的活动墙可进入。钉板看投掷后的位置，伤害 ${m.trap}。测试图可无得分建筑。</p><p class="sub">AkiDefence 作者 orangebird806 · 东方 Project 原作 上海アリス幻樂団 · MIT · 无需联网。可导入 .akm 或地图 JSON。</p>`)
+};
+$('reset').onclick=()=>{stop();draw();if(!historyList.length){fresh();return}
+ pop('重新开局','<p>本局记录将被清空。</p><button id="yes">确认重开</button>','继续对局');$('yes').onclick=()=>{$('box').close();fresh()}};
+$('mode').onchange=()=>{
+ stop();m=historyList.at(-1)?.m||init(source);peek=null;
+ expanded=mode()===4;begin();autoplay()
+};
+function changeMap(){
+ if(contest){contest=null;dispose();setConnection(false)}
+ fresh()
+}
+$('map').onchange=changeMap;
+function decode(buf,file,count){
+ let v=new DataView(buf),w=i=>v.getInt16(i,true),b=i=>v.getUint8(i),h=w(3),c=w(5),long=i=>v.getInt32(i,true);
+ if(b(0)!=65||b(1)!=107||b(2)||h<1||c<1||h>40||c>40||buf.byteLength!=76+9*h*c)throw Error('需要规则 0 的 Ak 文件，尺寸不超过 40 × 40。');
+ const g={file,rows:h,cols:c,count,round:long(7),limit:long(11),score:w(15),collision:w(17),attack:w(19),trap:w(21),heal:w(23),reserved:w(25),mask:b(27),players:[],cells:[]};
+ for(let i=0;i<4;i++)g.players.push(Array.from({length:6},(_,j)=>w(28+12*i+2*j)));
+ for(let k=76;k<buf.byteLength;k+=9){
+  let l=Number(v.getBigInt64(k+1,true));if(!Number.isSafeInteger(l)||b(k)>7)throw Error('不支持的格子类型或标签超出精确范围。');g.cells.push([b(k),b(k)===7?Math.sign(l):l])
+ }
+ return validateMap(g)
+}
+function validateMap(g){
+ const count=g.count;
+ if(g.round<0||g.limit<1||[g.collision,g.attack,g.heal,g.trap].some(x=>x<0))throw Error('时间或参数异常。');
+ let ps=g.players.slice(0,count);
+ for(let [i,p] of ps.entries()){
+  let [x,y,hp,mx,n,cap]=p;
+  if(hp<0||hp>mx||n<0||n>cap||hp&&([-1,2,3,7].includes(at(g,p)[0])||at(g,p)[0]==1&&i!=2||ps.some((z,j)=>i!=j&&live(z)&&!dist(p,z))))throw Error('请检查角色人数、初始坐标与血量。')
+ }
+ return g
+}
+function decodeJSON(data,file){
+ const {grid,players,effects}=data;
+ const count=Object.keys(players||{}).length;
+ const roster=['minoriko','marisa','shizuha','cirno'].slice(0,count).map(name=>players[name]);
+ if(count<2||count>4||roster.some(p=>!p)||count>=3&&roster[2].capacity!==0)throw Error('请检查参战角色与静叶的篮筐容量。');
+ const rows=grid?.length,cols=grid?.[0]?.length;
+ if(!Array.isArray(grid)||!rows||!cols||rows>40||cols>40||grid.some(row=>!Array.isArray(row)||row.length!==cols))throw Error('请检查地图行列数，最大 40 × 40。');
+ const g={file,rows,cols,count,round:data.roundsPlayed,limit:data.roundLimit,score:data.score,
+  collision:effects?.collisionDamage,attack:effects?.throwDamage,trap:effects?.trapDamage,heal:effects?.eatRecovery,
+  players:roster.map(p=>[p.position?.[0],p.position?.[1],p.hp,p.maxHp,p.potatoes,p.capacity]),
+  cells:grid.flatMap(row=>row.map(s=>{
+   if(typeof s==='string'&&s.length===1&&'.PS#+-T'.includes(s))return ['.PS#'.includes(s)?'.PS#'.indexOf(s):7,s==='+'?1:s==='-'?-1:0];
+   if(typeof s==='string'&&/^[BDX](0|[1-9]\d*)$/.test(s)&&Number.isSafeInteger(+s.slice(1)))return [4+'XDB'.indexOf(s[0]),+s.slice(1)];
+   throw Error('无法识别的地形标记。')
+  }))};
+ const valid=x=>Number.isInteger(x)&&x>=0&&x<=2147483647;
+ if(![g.round,g.limit,g.score,g.collision,g.attack,g.trap,g.heal,...g.players.flat()].every(valid)||g.round>=g.limit||!g.players[1][2]||
+   g.players.some(([x,y,h,mx])=>x>=rows||y>=cols||!mx))throw Error('请检查时间、坐标、体力与数值参数。');
+ return validateMap(g)
+}
+function addMap(g){
+ const k='user'+keys.length;
+ keys.push(k);maps[k]=g;$('map').add(new Option(g.file+' · '+g.count+'人',k));$('map').selectedIndex=keys.length-1;changeMap()
+}
+$('file').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;e.target.value='';stop();draw();
+ try{
+  if(/\.json$/i.test(f.name)){
+   if(f.size>131072)throw Error('JSON 文件超过 128 KB。');
+   addMap(decodeJSON(JSON.parse(await f.text()),f.name));return
+  }
+  if(f.size>14476||f.size<85)throw Error('请选择有效的 .akm 地图，最大 40 × 40。');
+  let buf=await f.arrayBuffer();
+  pop('导入地图','<p>'+esc(f.name)+'</p><p>原版地图的人数字段有时不准确，请指定参战人数。</p><button id="two">二人</button>　<button id="four">四人</button>','取消');
+  for(let n of [2,4])$(n==2?'two':'four').onclick=()=>{try{
+   const g=decode(buf,f.name,n);$('box').close();addMap(g)
+  }catch(err){pop('导入失败','<p>'+esc(err.message)+'</p>')}}
+ }catch(err){pop('导入失败','<p>'+esc(err.message)+'</p>')}
+};
+scenery();keys.forEach((k,i)=>$('map').add(new Option(titles[i]+'　'+k,k)));$('map').selectedIndex=1;fresh();
+
+</script></body></html>
